@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Todo App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-icon">✦</span>
+          <h1>TaskFlow</h1>
+        </div>
+        <div class="api-indicator" id="api-indicator">
+          <span class="indicator-dot" id="indicator-dot"></span>
+          <span class="indicator-label" id="indicator-label">Local</span>
+        </div>
+      </div>
+      <p class="header-subtitle">Stay organised, stay productive</p>
+      <div class="stats-bar">
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">total</span>
+        </div>
+        <div class="stat-chip active-chip">
+          <span class="stat-value" id="stat-active">0</span>
+          <span class="stat-label">active</span>
+        </div>
+        <div class="stat-chip completed-chip">
+          <span class="stat-value" id="stat-completed">0</span>
+          <span class="stat-label">done</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- Add Task Form -->
+      <section class="add-task-section card" aria-label="Add a new task">
+        <form class="add-task-form" id="add-task-form" novalidate>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label class="form-label" for="task-title">Task title <span class="required">*</span></label>
+              <input
+                type="text"
+                id="task-title"
+                class="form-input"
+                placeholder="What needs to be done?"
+                maxlength="200"
+                autocomplete="off"
+                required
+              >
+              <span class="form-error" id="title-error"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="task-description">Description <span class="optional">(optional)</span></label>
+            <textarea
+              id="task-description"
+              class="form-textarea"
+              placeholder="Add more details…"
+              maxlength="500"
+              rows="2"
+            ></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="add-btn">
+              <span class="btn-icon" aria-hidden="true">+</span>
+              Add Task
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Filter & Actions Bar -->
+      <div class="toolbar">
+        <nav class="filter-nav" role="tablist" aria-label="Filter tasks">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+          <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+        </nav>
+        <button class="clear-btn" id="clear-completed-btn" title="Remove all completed tasks">
+          Clear done
+        </button>
+      </div>
+
+      <!-- Task List -->
+      <section class="task-list-section" aria-label="Task list" aria-live="polite">
+        <ul class="task-list" id="task-list" role="list"></ul>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="38" stroke="var(--border)" stroke-width="2" stroke-dasharray="6 4"/>
+              <path d="M26 40l9 9 19-19" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="empty-title" id="empty-title">All clear!</h3>
+          <p class="empty-body" id="empty-body">No tasks here. Add one above to get started.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading" hidden>
+      <div class="modal card">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modal-heading">Edit Task</h2>
+          <button class="modal-close" id="modal-close" aria-label="Close dialog">✕</button>
+        </div>
+        <form class="modal-form" id="edit-form" novalidate>
+          <input type="hidden" id="edit-task-id">
+          <div class="form-group">
+            <label class="form-label" for="edit-title">Title <span class="required">*</span></label>
+            <input type="text" id="edit-title" class="form-input" maxlength="200" required>
+            <span class="form-error" id="edit-title-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-description">Description <span class="optional">(optional)</span></label>
+            <textarea id="edit-description" class="form-textarea" maxlength="500" rows="3"></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="cancel-edit">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
